@@ -28,68 +28,6 @@ body.project #site-nav {
   margin: 0;
 }
 
-/* -- a video's controls, over its foot, on a shade — words, in cream, and
-   the bar of where it is */
-.pj-controls {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 2.5rem 1.25rem 0.75rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
-}
-.pj-control {
-  flex: none;
-  padding: 0.35rem 0;
-  border: 0;
-  background: none;
-  color: var(--c-cream);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: var(--tracking-sans);
-  cursor: pointer;
-  transition: opacity 0.2s ease;
-}
-.pj-control:hover {
-  opacity: 0.6;
-}
-.pj-control:focus-visible,
-.pj-bar:focus-visible {
-  outline: 1px solid var(--c-cream);
-  outline-offset: 3px;
-}
-/* (a fine line; what is pressed to move along it is taller) */
-.pj-bar {
-  position: relative;
-  flex: 1;
-  height: 16px;
-  cursor: pointer;
-  touch-action: none;
-}
-.pj-bar::before,
-.pj-bar-fill {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-}
-.pj-bar::before {
-  background-color: rgba(246, 236, 221, 0.25);
-}
-.pj-bar-fill {
-  display: block;
-  background-color: var(--c-cream);
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-}
-
 /* -- the foot (at the end of a case study: case.js): the credit on the
    logo's margin, "Back to top" on the clock's */
 .pj-foot {
@@ -116,12 +54,4 @@ body.project #site-nav {
 .pj-top:focus-visible {
   outline: 1px solid var(--c-cream);
   outline-offset: 3px;
-}
-
-/* -- a phone: the controls closer together */
-@media (max-width: 767px) {
-  .pj-controls {
-    gap: 1rem;
-    padding: 2rem 0.75rem 0.4rem;
-  }
 }

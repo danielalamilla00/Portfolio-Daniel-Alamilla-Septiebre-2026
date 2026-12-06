@@ -3,8 +3,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { applyGrain } from "./grain.js";
 import { onViewportChange, MOBILE_MAX_PX } from "./viewport.js";
 import { plainTitle } from "./title.js";
-import { setSource, upgrade } from "./video-source.js";
-import { playButton } from "./play-button.js";
+import { setSource } from "./video-source.js";
 import { PROJECTS, nextProjects, projectUrl } from "./data/projects.js";
 import { createAuraCanvas, auraFinalShape } from "./aura.js";
 import { CONTACT_AURA_INTENSITY, CONTACT_AURA_FROM_INTENSITY } from "./contact.js";
@@ -29,18 +28,13 @@ gsap.registerPlugin(ScrollTrigger);
 //     its middle to the whole screen (CS_HOLD_WIDEN_VH of scroll), the
 //     picture in it going from CS_REVEAL_ZOOM down to 1, stays whole and still
 //     (CS_HOLD_STILL_VH), and then goes up with the rest, as the page does;
-//   - a project with its pieces (case.creative, case.final: Caprabo's
-//     holograms): under it, a dark layer — its creative response (a
-//     big sentence lighting up the same way, its Catavalo in the gradient;
-//     the concept and the challenge) and its pieces, square videos in a
-//     grid, each played with its sound when pressed (finalBlock());
 //   - then the end: a stretch of the page's black (40vh, a phone's 25vh:
 //     case.css), and a screen of it, Contact's aura coming up from its foot
 //     as it is scrolled to (endAura()), and over it, in the
 //     middle of the room the foot leaves, "Watch more projects" and the other
 //     projects, from the one after this in the Works page's order, as a
 //     carousel (endBlock()); the page's foot at its foot.
-// Over the cream, the picture and the dark layer, a bar fixed at the screen's
+// Over the cream and the picture, a bar fixed at the screen's
 // foot: back and the project's name, in the colours of the ground under it. Labels, texts
 // and facts come in fading and rising.
 //   CS_COVER_HOLD_VH     the cover alone, held, in hundredths of the screen
@@ -133,16 +127,15 @@ function picture({ src, alt }, sizes, className, size) {
 }
 
 // A sentence in the web's two letters, a word at a time (so that its words
-// can light up one by one): its *words between asterisks* in Catavalo
-// (`displayClass`: .title-gradient on the dark layer), the rest in Inter
-// Tight.
-function phrase(text, displayClass = "title-display") {
+// can light up one by one): its *words between asterisks* in Catavalo, the
+// rest in Inter Tight.
+function phrase(text) {
   const nodes = [];
   text.split("*").forEach((part, index) => {
     part.split(/(\s+)/).forEach((word) => {
       if (!word) return;
       if (/^\s+$/.test(word)) return nodes.push(document.createTextNode(" "));
-      nodes.push(element("span", `cs-word ${index % 2 ? displayClass : "title-sans"}`, word));
+      nodes.push(element("span", `cs-word ${index % 2 ? "title-display" : "title-sans"}`, word));
     });
   });
   return nodes;
@@ -220,21 +213,6 @@ export function renderCase(project) {
   column.append(statement, about, meta, wide);
   intro.appendChild(column);
 
-  // -- its pieces, if it has them: the dark layer
-  let creative = null;
-  if (data.creative) {
-    creative = section("dark", "creative");
-    const big = element("p", "cs-statement");
-    big.append(...phrase(data.creative.statement, "title-gradient"));
-    const concept = element("div", "cs-aside");
-    concept.append(label("(Creative response)"), ...data.creative.paragraphs.map((text) => element("p", "cs-copy", text)));
-    (data.creative.more || []).forEach(({ label: name, text }) => concept.append(label(name), element("p", "cs-copy", text)));
-    const darkColumn = element("div", "cs-col");
-    darkColumn.append(big, concept);
-    if (data.final) darkColumn.appendChild(finalBlock(project, data.final));
-    creative.appendChild(darkColumn);
-  }
-
   // -- the end: Contact's aura, the other projects over it, and the page's foot
   const end = section("dark", "end");
   const more = element("div", "cs-more");
@@ -247,7 +225,7 @@ export function renderCase(project) {
   const footHome = foot.parentNode;
   const footAfter = foot.nextSibling;
   end.appendChild(foot);
-  page.append(cover, intro, ...(creative ? [creative] : []), end);
+  page.append(cover, intro, end);
 
   const bar = barBlock(project);
   document.body.appendChild(bar);
@@ -260,7 +238,7 @@ export function renderCase(project) {
     if (mine.dead) return;
     context.add(() => {
       page.querySelectorAll(".cs-statement").forEach(lightUp);
-      holdPicture(intro, wide, creative || end);
+      holdPicture(intro, wide, end);
       endAura(end);
       comeIn(page);
     });
@@ -540,11 +518,14 @@ function holdCover(cover, intro, player) {
 // black — no line where it ends —, from nothing to all of it in the first
 // CS_WIDE_FADE_VH of scroll, right with the scroll as the picture is (both
 // ways; no scrub: a damped one, scrolled back past it fast, can stop short
-// of nothing): never while it is held. Made again on a new size.
+// of nothing): never while it is held. Made again on a new size. (The mask
+// is tweened on the frame itself, not through a callback: ScrollTrigger's
+// refreshes move the timeline without its callbacks, and a mask set by one
+// would stay where it was.)
 function holdPicture(intro, wide, next) {
   const image = wide.querySelector(".cs-picture");
   const fade = wide.querySelector(".cs-wide-fade");
-  const set = (off) => (wide.style.clipPath = `inset(${off.toFixed(3)}% ${off.toFixed(3)}%)`);
+  const mask = (off) => `inset(${off}% ${off}%)`;
   const darken = (self) => (fade.style.opacity = self.progress.toFixed(4));
   let timeline = null;
   let fadeIn = null;
@@ -553,20 +534,18 @@ function holdPicture(intro, wide, next) {
     if (fadeIn) fadeIn.kill();
     // (the whole screen: its width without the scroll bar — case.css)
     intro.closest(".pj").style.setProperty("--cs-screen", `${document.documentElement.clientWidth}px`);
-    if (reducedMotion) return set(0), gsap.set(image, { scale: 1 }), gsap.set(fade, { opacity: 1 });
+    if (reducedMotion) return gsap.set(wide, { clipPath: mask(0) }), gsap.set(image, { scale: 1 }), gsap.set(fade, { opacity: 1 });
     const vh = window.innerHeight / 100;
     const widenPx = CS_HOLD_WIDEN_VH * vh;
     const stillPx = CS_HOLD_STILL_VH * vh;
     // (where the mask starts: the same share off each side)
     const from = ((1 - (phone() ? CS_REVEAL_FROM_PHONE : CS_REVEAL_FROM)) / 2) * 100;
-    const state = { off: from };
-    set(from);
     gsap.set(image, { scale: CS_REVEAL_ZOOM });
     timeline = gsap.timeline({
       scrollTrigger: { trigger: wide, start: "center center", end: `+=${widenPx + stillPx}`, scrub: CS_SCRUB, pin: intro, anticipatePin: 0 },
     });
     timeline
-      .to(state, { off: 0, ease: "none", duration: widenPx, onUpdate: () => set(state.off) })
+      .fromTo(wide, { clipPath: mask(from) }, { clipPath: mask(0), ease: "none", duration: widenPx, immediateRender: true })
       .to(image, { scale: 1, ease: "none", duration: widenPx }, 0)
       .to({}, { duration: stillPx });
     // (made after the pin: where `next` is counts its spacing)
@@ -618,116 +597,9 @@ function watchTones(boxes, end, bar) {
 function comeIn(page) {
   if (reducedMotion) return;
   const from = { opacity: 0, y: CS_REVEAL_RISE_PX, duration: CS_REVEAL_S, ease: "power3.out" };
-  page.querySelectorAll(".cs-aside, .cs-tags, .cs-facts, .cs-final-head").forEach((block) => {
+  page.querySelectorAll(".cs-aside, .cs-tags, .cs-facts").forEach((block) => {
     gsap.from(Array.from(block.children), { ...from, stagger: CS_REVEAL_STAGGER_S, scrollTrigger: { trigger: block, start: CS_REVEAL_START, once: true } });
   });
-}
-
-// A video played: the play / pause button (play-button.js) in `playHost` —
-// it, or the video, pressed: from its start, in a loop, with its sound and
-// controls of its own (play / pause, where it is, sound, full screen: of
-// `box`), `watchHost` marked .is-watching; a bigger file in full screen
-// (video-source.js).
-function playable(project, { box, video: first, playHost, watchHost }) {
-  let video = first;
-  const { button: play } = playButton(playHost, () => video, () => {
-    watchHost.classList.add("is-watching");
-    video.loop = true;
-    video.currentTime = 0;
-    video.muted = false;
-    video.play().catch(() => {});
-  });
-  const controls = element("div", "pj-controls cs-controls");
-  const toggle = element("button", "pj-control", "Pause");
-  const bar = element("div", "pj-bar");
-  const fill = element("span", "pj-bar-fill");
-  bar.appendChild(fill);
-  bar.setAttribute("role", "slider");
-  bar.setAttribute("aria-label", "Where the video is");
-  bar.tabIndex = 0;
-  const sound = element("button", "pj-control", "Sound off");
-  const full = element("button", "pj-control", "Full screen");
-  [toggle, sound, full].forEach((button) => (button.type = "button"));
-  controls.append(toggle, bar, sound, full);
-  box.appendChild(controls);
-  playHost.appendChild(play);
-  // (what the one playing says — a bigger file takes over: video-source.js —,
-  // heard at the box: a video's events come through it on their way down)
-  const mine = (event) => event.target === video;
-  box.addEventListener("play", (event) => mine(event) && (toggle.textContent = "Pause"), true);
-  box.addEventListener("pause", (event) => mine(event) && (toggle.textContent = "Play"), true);
-  box.addEventListener("volumechange", (event) => mine(event) && (sound.textContent = video.muted ? "Sound on" : "Sound off"), true);
-  box.addEventListener("timeupdate", (event) => mine(event) && video.duration && (fill.style.transform = `scaleX(${(video.currentTime / video.duration).toFixed(4)})`), true);
-  toggle.addEventListener("click", () => (video.paused ? video.play().catch(() => {}) : video.pause()));
-  sound.addEventListener("click", () => (video.muted = !video.muted));
-  const seekTo = (event) => {
-    const r = bar.getBoundingClientRect();
-    if (video.duration) video.currentTime = Math.min(Math.max((event.clientX - r.left) / r.width, 0), 1) * video.duration;
-  };
-  bar.addEventListener("pointerdown", (event) => {
-    bar.setPointerCapture(event.pointerId);
-    seekTo(event);
-    const move = (e) => seekTo(e);
-    bar.addEventListener("pointermove", move);
-    bar.addEventListener("pointerup", () => bar.removeEventListener("pointermove", move), { once: true });
-  });
-  if (document.fullscreenEnabled) {
-    full.addEventListener("click", () => (document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen()));
-    document.addEventListener(
-      "fullscreenchange",
-      () => {
-        full.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
-        if (document.fullscreenElement === box) upgrade(video, project, Math.round(window.screen.width * window.devicePixelRatio), (next) => (video = next));
-      },
-      { signal: scope.abort.signal }
-    );
-  } else full.hidden = true;
-}
-
-// The pieces (case.final): its label and title (coming in as the others);
-// its square videos (each its files, its poster and a line) in a grid in the
-// column (three a row, the last row centered; two on a tablet, one on a
-// phone), one playing at a time; each still — a sharp frame of it and a
-// round "Play" in its middle — until it, or the video, is pressed: then from
-// its start, with its sound, its controls (playable()), in a loop. Only what
-// it needs to start is loaded until then (preload "metadata"); off the
-// screen it stops; a line under it. What it gives back: the block.
-function finalBlock(project, { label: text, title, videos }) {
-  const block = element("div", "cs-final");
-  const head = element("div", "cs-final-head");
-  const heading = element("h2", "cs-final-title");
-  heading.append(...phrase(title, "title-gradient"));
-  head.append(element("p", "cs-label", text), heading);
-  const list = element("div", "cs-final-grid");
-  block.append(head, list);
-  videos.forEach((one) => {
-    const files = { title: project.title, video: one.video, videoSizes: one.videoSizes };
-    const item = element("figure", "cs-final-item");
-    const wrap = element("div", "cs-final-wrap");
-    const box = element("div", "cs-final-box");
-    const video = element("video", "cs-final-video");
-    video.playsInline = true;
-    video.preload = "metadata";
-    video.poster = encodeURI(one.poster);
-    video.setAttribute("aria-label", `${plainTitle(project.title)}: ${one.line}`);
-    // (its file by its width on the screen: a cell's, or a phone's)
-    setSource(video, files, Math.round(window.innerWidth * (phone() ? 0.92 : 0.25) * window.devicePixelRatio));
-    box.appendChild(video);
-    wrap.appendChild(box);
-    playable(files, { box, video, playHost: wrap, watchHost: wrap });
-    const foot = element("div", "cs-final-line");
-    foot.appendChild(element("p", "cs-caption", one.line));
-    item.append(wrap, foot);
-    list.appendChild(item);
-    observe(([entry]) => entry.isIntersecting || box.querySelector(".cs-final-video:last-of-type").pause(), box);
-  });
-  // (one at a time: one starting stops the others, whichever file each plays)
-  list.addEventListener(
-    "play",
-    (event) => list.querySelectorAll(".cs-final-video").forEach((video) => video === event.target || video.pause()),
-    true
-  );
-  return block;
 }
 
 // The end's carousel, over its aura (endAura()): the other projects, all of them (the Works
@@ -761,7 +633,7 @@ function endBlock(project, box) {
     const name = element("span", "cs-more-name");
     // (its words in one line of text: the spaces between them kept)
     const words = element("span", "cs-more-words");
-    words.append(...phrase(next.title, "title-display"));
+    words.append(...phrase(next.title));
     name.appendChild(words);
     card.append(image, name);
     card.addEventListener("click", (event) => {

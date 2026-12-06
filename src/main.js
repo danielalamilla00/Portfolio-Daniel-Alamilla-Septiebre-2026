@@ -989,7 +989,7 @@ heroScrollTimeline
 // where the whole reel takes over (see "Showreel" below).
 const ZOOM_PARALLAX_PROJECTS = [
   { slug: "showreel", title: "Showreel 2026", src: "/proyectos/Reel/Portada_Reel.mp4", alt: "Daniel Alamilla Showreel", href: null },
-  { slug: "waapiti-product-videos", title: "Waapiti Product Videos", src: "/proyectos/waapiti-product-videos/waapiti-product-videos-teaser-720.mp4", alt: "Waapiti Product Videos project cover" },
+  { slug: "waapiti-iptv-multicast", title: "Waapiti Product Videos", src: "/proyectos/waapiti-product-videos/waapiti-product-videos-teaser-720.mp4", alt: "Waapiti Product Videos project cover" },
   { slug: "sitges-festival-motion-spot", title: "Sitges Festival Motion Spot", src: "/proyectos/sitges-festival-motion-spot/preview.mp4", alt: "Sitges Festival Motion Spot project cover" },
   { slug: "spotify-daylist-social-campaign", title: "Spotify Daylist Social Campaign", src: "/proyectos/spotify-daylist-social-campaign/zoom.mp4", alt: "Spotify Daylist Social Campaign project cover" },
   { slug: "hummel-kit-launch-campaign", title: "Hummel Kit Launch Campaign", src: "/proyectos/hummel-kit-launch-campaign/zoom.mp4", alt: "Hummel Kit Launch Campaign project cover" },

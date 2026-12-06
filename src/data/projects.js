@@ -43,15 +43,6 @@
 //                  picture        the held picture ({ src, alt }: src without
 //                                 its "-1280.webp" / "-1920.webp"): a frame
 //                                 of its video, or a mockup of its own
-//                  creative       (optional) the dark layer after it: its big
-//                                 sentence (*keyword*), paragraphs (the
-//                                 creative response) and more ([{ label,
-//                                 text }]: its challenge)
-//                  final          (optional, with creative) its pieces, in a
-//                                 grid in that layer: { label, title,
-//                                 videos: [{ line, video, videoSizes,
-//                                 poster }] } — square, each played with its
-//                                 sound when pressed
 // TO FILL IN: the year of those that have YEAR (a placeholder). Texts marked
 // DRAFT were written from what their video shows: to be checked.
 const YEAR = "2025"; // placeholder
@@ -118,7 +109,7 @@ export const PROJECTS = [
     title: "*Caprabo* – Holographic content",
     type: "Holographic content",
     description: "3D animations for the holographic fans of Caprabo L'Illa, Barcelona — seasonal campaigns and in-store promos floating in mid-air above the aisles.",
-    idea: "The Caprabo store at L'Illa Diagonal has holographic fans hanging from the ceiling. I made a series of short 3D loops for them, from coffee and loyalty-card promos to Christmas and Three Kings' Day campaigns.",
+    idea: "The Caprabo store at L'Illa Diagonal has holographic fans hanging from the ceiling. I made a series of short 3D loops for them, from coffee and loyalty-card promos to Christmas and Three Kings' Day campaigns. On the fan, black is transparent: only the product floats.",
     client: "Caprabo",
     display: "Holographic fans · Caprabo L'Illa, Barcelona",
     role: "Motion Designer",
@@ -132,25 +123,8 @@ export const PROJECTS = [
       pictureSize: [1920, 1080],
       statement: "3D animations for the holographic fans hanging above the aisles of Caprabo L'Illa, in Barcelona.",
       tags: ["Caprabo", "Holographic fans", "3D animation", "Retail"],
-      // (the compilation at 1.492s: "Super Caprabo" on a fan hanging from the ceiling)
-      picture: { src: "/proyectos/caprabo-3d-hologram-content/mockups/frame-1.49s", alt: "\"Super Caprabo\" in 3D, floating on a holographic fan hanging from the ceiling of Caprabo L'Illa" },
-      creative: {
-        statement: "Designed for *black*: every piece lives on a dark canvas, so only the product and the message appear to float in the store.",
-        paragraphs: ["On a holographic fan, black is transparent, so only the product appears to float. Each piece is built around one object (a coffee cup, a loyalty card, a tortell, Santa's sleigh) with bold 3D type and particles."],
-        more: [{ label: "(Challenge)", text: "Content for a round, see-through display in a bright supermarket: no backgrounds, strong silhouettes, high contrast and loops short enough to read in passing." }],
-      },
-      // (the five square animations, 1080x1080 / 720x720 — Reis and Santa with their sound)
-      final: {
-        label: "(Final result)",
-        title: "The final *animations*",
-        videos: [
-          ["cafe", "Coffee — Així de bo"],
-          ["globos", "Super Caprabo"],
-          ["reis", "Three Kings — Tortell"],
-          ["santa", "Christmas — Santa"],
-          ["soc-del-club", "Loyalty card — Soc del Club"],
-        ].map(([name, line]) => ({ line, video: `/proyectos/caprabo-3d-hologram-content/animations/${name}`, videoSizes: [1080, 720], poster: `/proyectos/caprabo-3d-hologram-content/animations/${name}-poster.webp` })),
-      },
+      // (the compilation's original at 9.2s: the Three Kings' tortell on the fan over the fruit, the aisles behind)
+      picture: { src: "/proyectos/caprabo-3d-hologram-content/mockups/frame-9.2s", alt: "A Three Kings' tortell in 3D floating on a holographic fan over the fruit section of Caprabo L'Illa, the aisles behind it" },
     },
   },
   // -- 2
@@ -176,19 +150,6 @@ export const PROJECTS = [
       picture: { src: "/proyectos/hummel-kit-launch-campaign/mockups/frame-6s", alt: "Real Betis's new Hummel shirt, its crest and stripes under a hard light" },
     },
   },
-  waapiti("ai", "AI", {
-    // DRAFT (description)
-    description: "A product video launching Waapiti AI, which tags and sorts every piece of content on the digital signage platform.",
-    video: "waapiti-ai",
-    // DRAFT (statement, idea)
-    statement: "A product video for Waapiti AI, the assistant that tags and sorts every piece of content on the platform.",
-    idea: "Waapiti is a digital signage platform for managing the content on all of a company's screens. This video launches Waapiti AI, which tags the media library by itself, so the right content is always easy to find and to schedule.",
-    tags: ["Waapiti", "Digital signage", "Product video", "AI"],
-    // (at 16.6s: the platform — Media Content, its tagged contents — and Waapiti AI's panel)
-    picture: "frame-16.6s",
-    alt: "The Waapiti platform's Media Content page, four contents tagged \"promotion\" by Waapiti AI in its side panel",
-  }),
-  // -- 3
   {
     slug: "tmm-3d-brand-reveal",
     title: "*TMM* 3D Brand Reveal",
@@ -209,6 +170,7 @@ export const PROJECTS = [
       picture: { src: "/proyectos/tmm-sensory-sync-content/mockups/spheres-04", alt: "The spheres on the main LED wall of TMM's Sensory Sync showroom, a meeting at the round table in front of it" },
     },
   },
+  // -- 3
   {
     slug: "spotify-daylist-social-campaign",
     title: "*Spotify* Daylist Social Campaign",
@@ -231,19 +193,6 @@ export const PROJECTS = [
       picture: { src: "/proyectos/spotify-daylist-social-campaign/mockups/frame-5.19s", alt: "A phone reading \"electro dance afternoon\", surrounded by decks, headphones and pixel sunglasses" },
     },
   },
-  // -- 4
-  waapiti("mcp", "MCP", {
-    // DRAFT (description)
-    description: "A product video for Waapiti MCP: running every screen from the AI assistant you already use, from a single chat.",
-    video: "mcp",
-    // DRAFT (statement, idea)
-    statement: "A product video for Waapiti MCP: run your screens from the AI assistant you already use.",
-    idea: "MCP connects Waapiti to assistants like Claude, ChatGPT or Copilot. The video shows one chat publishing a campaign on every screen, automations with no custom code, and each user keeping their own permissions.",
-    tags: ["Waapiti", "Digital signage", "Product video", "MCP"],
-    // (at 12.5s: Claude, ChatGPT and Copilot, through MCP, to the platform)
-    picture: "mcp-frame-12.5s",
-    alt: "Claude, ChatGPT and Copilot connected through MCP to the Waapiti platform",
-  }),
   {
     slug: "tmm-autumn-3d-visual",
     title: "*TMM* Autumn 3D Visual",
@@ -263,7 +212,7 @@ export const PROJECTS = [
       picture: { src: "/proyectos/tmm-sensory-sync-content/mockups/autumn-02", alt: "The autumn leaves on a window display facing the street" },
     },
   },
-  // -- 5
+  // -- 4
   {
     slug: "sitges-festival-motion-spot",
     title: "*Sitges* Festival Motion Spot",
@@ -298,7 +247,7 @@ export const PROJECTS = [
     picture: "iptv-frame-21s",
     alt: "One TV channel sent as a single stream to a grid of screens on the Waapiti platform",
   }),
-  // -- 6
+  // -- 5
   {
     slug: "tmm-halloween-spot",
     title: "*TMM* Halloween Spot",
@@ -345,7 +294,7 @@ export const PROJECTS = [
       picture: { src: "/proyectos/fallas-festival-motion-visuals/mockups/frame-21s", alt: "Two figures resting by a falla in flames as a third climbs the steps above" },
     },
   },
-  // -- 7
+  // -- 6
   {
     slug: "ron-barcelo-summer-spot",
     title: "*Ron Barceló* Summer Spot",
@@ -385,8 +334,9 @@ export const PROJECTS = [
 // The old addresses of the projects that have a new one (work.html#<old>
 // goes on to work.html#<new>): a series split into one project per video,
 // to its first; Caprabo's holograms, one by one for a while, to the one
-// project. (One of a project that is gone, BizLunch's or Waapiti Sync
-// Displays': not here — the Works page.)
+// project. (One of a project that is gone — BizLunch's, Waapiti Sync
+// Displays', Waapiti AI's (waapiti-ai) or Waapiti MCP's (waapiti-mcp) —: not
+// here, the Works page.)
 export const MOVED = {
   caprabo: "caprabo-holographic-content",
   "caprabo-3d-hologram-content": "caprabo-holographic-content",
@@ -398,7 +348,7 @@ export const MOVED = {
   "sitges-film-festival": "sitges-festival-motion-spot",
   sitges: "sitges-festival-motion-spot",
   waapiti: "waapiti-ai-3d-logo-reveal",
-  "waapiti-product-videos": "waapiti-ai",
+  "waapiti-product-videos": "waapiti-iptv-multicast",
   "ron-barcelo": "ron-barcelo-summer-spot",
   "estiu-tmm": "ron-barcelo-summer-spot",
   "fallas-valencia": "fallas-festival-motion-visuals",

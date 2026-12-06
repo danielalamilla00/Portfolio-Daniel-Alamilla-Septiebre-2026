@@ -69,13 +69,6 @@
   font-weight: 300;
   line-height: 1.55;
 }
-/* (two texts, and a label after a text: a new part of it) */
-.cs .cs-copy + .cs-copy {
-  margin-top: 1.25rem;
-}
-.cs .cs-aside .cs-copy + .cs-label {
-  margin-top: 2.5rem;
-}
 .cs .cs-aside {
   width: 25%;
   margin: 8vh 0 0 auto;
@@ -297,45 +290,6 @@
   outline-offset: 3px;
 }
 
-/* (the pieces' round play, in their middle, frosted — play-button.js) */
-.pb {
-  position: absolute;
-  z-index: 3;
-  top: 50%;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.25);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: #ffffff;
-  translate: -50% -50%;
-  cursor: pointer;
-  transition: opacity 0.2s ease, scale 0.6s ease, background-color 0.6s ease;
-}
-.pb svg {
-  display: block;
-  flex: none;
-  translate: 2px 0;
-}
-.pb:focus-visible {
-  outline: 2px solid var(--c-cream);
-  outline-offset: 3px;
-}
-.pb.is-hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-.pb.is-pause svg {
-  translate: 0 0;
-}
-
 /* -- the cream: its tags and facts, its picture */
 .cs .cs-meta {
   display: grid;
@@ -411,101 +365,12 @@
   opacity: 0;
   pointer-events: none;
 }
-/* (the sections after the cream a hair over its foot: where it falls on a
-   fraction of a pixel, the cream behind the picture would show through the
-   edges' blend as a light line; there the fade is all black) */
-.cs .cs-creative,
+/* (the end a hair over the cream's foot: where it falls on a fraction of a
+   pixel, the cream behind the picture would show through the edges' blend
+   as a light line; there the fade is all black) */
 .cs .cs-end {
   margin-top: -2px;
 }
-/* -- the dark layer (a project with its pieces: case.js): its creative
-   response, in the column, and its pieces in a grid under it */
-.cs .cs-creative {
-  z-index: 3;
-}
-.cs .cs-col > .cs-final {
-  margin-top: var(--cs-gap);
-}
-/* (its label and title; its square videos, three a row, the last row
-   centered — two on a tablet, one on a phone —, 16px apart: each still (its
-   poster) until pressed, its round "Play" in its middle (play-button.js:
-   under the pointer, it and the video grow a little while it is still), its
-   controls while it plays; a line under each) */
-.cs .cs-final-title {
-  font-size: 3.4vw;
-  font-weight: 400;
-  line-height: 1.05;
-}
-.cs .cs-final-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 2.5rem 16px;
-  margin-top: 6vh;
-}
-.cs .cs-final-item {
-  width: calc((100% - 2 * 16px) / 3);
-  margin: 0;
-}
-.cs .cs-final-wrap {
-  position: relative;
-}
-.cs .cs-final-box {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  background-color: #000000;
-  cursor: pointer;
-}
-.cs .is-watching .cs-final-box {
-  cursor: auto;
-}
-.cs .cs-final-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-}
-.cs .cs-final-box:fullscreen {
-  aspect-ratio: auto;
-}
-.cs .cs-final-box:fullscreen .cs-final-video {
-  object-fit: contain;
-}
-.cs .cs-final-line {
-  margin-top: 0.75rem;
-}
-.cs .cs-caption {
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  opacity: 0.7;
-}
-.cs .cs-controls {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-.cs .is-watching .cs-controls {
-  opacity: 1;
-  pointer-events: auto;
-}
-@media (hover: hover) {
-  .cs .pb-host:not(.is-playing):hover .pb {
-    scale: 1.1;
-    background-color: rgba(255, 255, 255, 0.35);
-  }
-  .cs .pb-host:not(.is-playing):hover .cs-final-video {
-    transform: scale(1.05);
-  }
-}
-@media (max-width: 1024px) {
-  .cs .cs-final-item {
-    width: calc((100% - 16px) / 2);
-  }
-}
-
 /* -- the end: first a stretch of the page's black with its grain under
    what is before it (--cs-end-lead: its padding, so the ground goes on
    unbroken), then a screen of it, Contact's aura coming up from its foot
@@ -708,12 +573,7 @@
   .pj.cs {
     --case-video-width: 100%;
   }
-  .pb {
-    width: 52px;
-    height: 52px;
-  }
-  .cs .cs-statement,
-  .cs .cs-final-title {
+  .cs .cs-statement {
     width: 100%;
     font-size: 8vw;
   }
@@ -722,9 +582,6 @@
   }
   .cs .cs-end {
     --cs-end-lead: 25vh;
-  }
-  .cs .cs-final-item {
-    width: 100%;
   }
   .cs .cs-aside {
     width: 100%;
