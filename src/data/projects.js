@@ -82,6 +82,30 @@ const TMM = {
 export const PROJECTS = [
   // -- 1
   {
+    slug: "tmm-winter-3d-logo",
+    title: "*TMM* Winter 3D Logo",
+    type: "3D logo reveal",
+    description: "A winter ident for TMM: a single snowflake grows until the logo appears, built from frost crystals.",
+    // DRAFT (idea): to be checked
+    idea: "A winter piece for the screens of Sensory Sync, TMM's showroom in Barcelona. A single snowflake grows in macro until its crystals spread out and freeze into the TMM logo, letter by letter.",
+    client: "TMM (The Multisensory Makers)",
+    role: "Motion Designer",
+    tools: "Cinema 4D, After Effects",
+    year: "2026",
+    // (its original, 1920x1088, cropped to 1920x1080: 4px off its top and its foot)
+    video: "/proyectos/tmm-winter-3d-logo/tmm-winter-3d-logo",
+    videoSizes: [1080, 720],
+    poster: "/proyectos/tmm-winter-3d-logo/poster.webp",
+    case: {
+      pictureSize: [1920, 1080],
+      // DRAFT (statement)
+      statement: "Winter for every sense: a single snowflake grows into the TMM logo, built from frost crystals.",
+      tags: ["TMM", "Sensory Sync", "3D", "Winter"],
+      // (the original's frame at 3s: the snowflake in macro — a Sensory Sync mockup to come)
+      picture: { src: "/proyectos/tmm-winter-3d-logo/mockups/frame-3s", alt: "A single snowflake in macro, its frost crystals branching out" },
+    },
+  },
+  {
     slug: "waapiti-ai-3d-logo-reveal",
     title: "*Waapiti AI* 3D Logo Reveal",
     type: "3D logo reveal",
@@ -104,6 +128,7 @@ export const PROJECTS = [
       picture: { src: "/proyectos/waapiti-ai-3d-logo-reveal/mockups/mockup-01", alt: "The Waapiti AI reveal on a large screen at an evening event" },
     },
   },
+  // -- 2
   {
     slug: "caprabo-holographic-content",
     title: "*Caprabo* – Holographic content",
@@ -127,7 +152,6 @@ export const PROJECTS = [
       picture: { src: "/proyectos/caprabo-3d-hologram-content/mockups/frame-9.2s", alt: "A Three Kings' tortell in 3D floating on a holographic fan over the fruit section of Caprabo L'Illa, the aisles behind it" },
     },
   },
-  // -- 2
   {
     slug: "hummel-kit-launch-campaign",
     title: "*Hummel* Kit Launch Campaign",
@@ -150,6 +174,7 @@ export const PROJECTS = [
       picture: { src: "/proyectos/hummel-kit-launch-campaign/mockups/frame-6s", alt: "Real Betis's new Hummel shirt, its crest and stripes under a hard light" },
     },
   },
+  // -- 3
   {
     slug: "tmm-3d-brand-reveal",
     title: "*TMM* 3D Brand Reveal",
@@ -170,7 +195,6 @@ export const PROJECTS = [
       picture: { src: "/proyectos/tmm-sensory-sync-content/mockups/spheres-04", alt: "The spheres on the main LED wall of TMM's Sensory Sync showroom, a meeting at the round table in front of it" },
     },
   },
-  // -- 3
   {
     slug: "spotify-daylist-social-campaign",
     title: "*Spotify* Daylist Social Campaign",
@@ -193,6 +217,7 @@ export const PROJECTS = [
       picture: { src: "/proyectos/spotify-daylist-social-campaign/mockups/frame-5.19s", alt: "A phone reading \"electro dance afternoon\", surrounded by decks, headphones and pixel sunglasses" },
     },
   },
+  // -- 4
   {
     slug: "tmm-autumn-3d-visual",
     title: "*TMM* Autumn 3D Visual",
@@ -210,31 +235,6 @@ export const PROJECTS = [
       statement: "Autumn for every sense: a carpet of 3D leaves, lifted by the wind into the TMM logo.",
       tags: ["TMM", "Sensory Sync", "3D", "Seasonal"],
       picture: { src: "/proyectos/tmm-sensory-sync-content/mockups/autumn-02", alt: "The autumn leaves on a window display facing the street" },
-    },
-  },
-  // -- 4
-  {
-    slug: "tmm-winter-3d-logo",
-    title: "*TMM* Winter 3D Logo",
-    type: "3D logo reveal",
-    description: "A winter ident for TMM: a single snowflake grows until the logo appears, built from frost crystals.",
-    // DRAFT (idea): to be checked
-    idea: "A winter piece for the screens of Sensory Sync, TMM's showroom in Barcelona. A single snowflake grows in macro until its crystals spread out and freeze into the TMM logo, letter by letter.",
-    client: "TMM (The Multisensory Makers)",
-    role: "Motion Designer",
-    tools: "Cinema 4D, After Effects",
-    year: "2026",
-    // (its original, 1920x1088, cropped to 1920x1080: 4px off its top and its foot)
-    video: "/proyectos/tmm-winter-3d-logo/tmm-winter-3d-logo",
-    videoSizes: [1080, 720],
-    poster: "/proyectos/tmm-winter-3d-logo/poster.webp",
-    case: {
-      pictureSize: [1920, 1080],
-      // DRAFT (statement)
-      statement: "Winter for every sense: a single snowflake grows into the TMM logo, built from frost crystals.",
-      tags: ["TMM", "Sensory Sync", "3D", "Winter"],
-      // (the original's frame at 3s: the snowflake in macro — a Sensory Sync mockup to come)
-      picture: { src: "/proyectos/tmm-winter-3d-logo/mockups/frame-3s", alt: "A single snowflake in macro, its frost crystals branching out" },
     },
   },
   {
