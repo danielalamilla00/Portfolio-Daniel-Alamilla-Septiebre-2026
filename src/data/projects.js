@@ -273,6 +273,31 @@ export const PROJECTS = [
     },
   },
   {
+    slug: "tmm-christmas-spot",
+    title: "*TMM* Christmas Spot",
+    type: "Seasonal content",
+    description: "A Christmas greeting for TMM: a 3D tree that lights up as a trail of particles spirals to the star.",
+    // DRAFT (idea): to be checked
+    idea: "TMM's Christmas greeting for 2026. The camera moves around a 3D tree as a trail of light spirals up its branches to the star; once it shines, the logo appears with the season's wishes: \"Us desitgem Bon Nadal i bones festes!\".",
+    client: "TMM (The Multisensory Makers)",
+    role: "Motion Designer",
+    tools: "Cinema 4D, After Effects",
+    year: "2026",
+    // (its original's 7.25–25.25s: from the tree to 3s of the greeting, fading to black)
+    video: "/proyectos/tmm-christmas-spot/tmm-christmas-spot",
+    videoSizes: [1080, 720],
+    poster: "/proyectos/tmm-christmas-spot/poster.webp",
+    case: {
+      pictureSize: [1920, 1080],
+      // DRAFT (statement)
+      statement: "A Christmas greeting for TMM: a trail of particles spirals up the tree and lights the star.",
+      tags: ["TMM", "Christmas", "3D", "Particles"],
+      // (the original's frame at 19.8s: the whole tree lit, its star shining — a mockup to come)
+      picture: { src: "/proyectos/tmm-christmas-spot/mockups/frame-19.8s", alt: "TMM's 3D Christmas tree, fully lit, its star shining at the top" },
+    },
+  },
+  // -- 6
+  {
     slug: "fallas-festival-motion-visuals",
     title: "*Fallas* Festival Motion Visuals",
     type: "Seasonal content",
@@ -294,7 +319,6 @@ export const PROJECTS = [
       picture: { src: "/proyectos/fallas-festival-motion-visuals/mockups/frame-21s", alt: "Two figures resting by a falla in flames as a third climbs the steps above" },
     },
   },
-  // -- 6
   {
     slug: "ron-barcelo-summer-spot",
     title: "*Ron Barceló* Summer Spot",
@@ -317,6 +341,7 @@ export const PROJECTS = [
       picture: { src: "/proyectos/ron-barcelo-summer-spot/mockups/frame-5.5s", alt: "A sun-drawn circle framed by jungle leaves, in the spot's flat illustrated style" },
     },
   },
+  // -- 7
   waapiti("interactive-screensaver", "Interactive Screensaver", {
     // DRAFT (description)
     description: "A product video for Waapiti's interactive screensaver: screens that play the company's channel and open any website at a touch.",
