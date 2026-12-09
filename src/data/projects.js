@@ -214,6 +214,30 @@ export const PROJECTS = [
   },
   // -- 4
   {
+    slug: "tmm-winter-3d-logo",
+    title: "*TMM* Winter 3D Logo",
+    type: "3D logo reveal",
+    description: "A winter ident for TMM: a single snowflake grows until the logo appears, built from frost crystals.",
+    // DRAFT (idea): to be checked
+    idea: "A winter piece for the screens of Sensory Sync, TMM's showroom in Barcelona. A single snowflake grows in macro until its crystals spread out and freeze into the TMM logo, letter by letter.",
+    client: "TMM (The Multisensory Makers)",
+    role: "Motion Designer",
+    tools: "Cinema 4D, After Effects",
+    year: "2026",
+    // (its original, 1920x1088, cropped to 1920x1080: 4px off its top and its foot)
+    video: "/proyectos/tmm-winter-3d-logo/tmm-winter-3d-logo",
+    videoSizes: [1080, 720],
+    poster: "/proyectos/tmm-winter-3d-logo/poster.webp",
+    case: {
+      pictureSize: [1920, 1080],
+      // DRAFT (statement)
+      statement: "Winter for every sense: a single snowflake grows into the TMM logo, built from frost crystals.",
+      tags: ["TMM", "Sensory Sync", "3D", "Winter"],
+      // (the original's frame at 3s: the snowflake in macro — a Sensory Sync mockup to come)
+      picture: { src: "/proyectos/tmm-winter-3d-logo/mockups/frame-3s", alt: "A single snowflake in macro, its frost crystals branching out" },
+    },
+  },
+  {
     slug: "sitges-festival-motion-spot",
     title: "*Sitges* Festival Motion Spot",
     type: "Brand campaign",
@@ -235,6 +259,7 @@ export const PROJECTS = [
       picture: { src: "/proyectos/sitges-festival-motion-spot/mockups/frame-11.74s", alt: "The spot's character, a close-up of his frowning face against red" },
     },
   },
+  // -- 5
   waapiti("iptv-multicast", "IPTV Multicast", {
     // DRAFT (description)
     description: "A product video for Waapiti IPTV Multicast: live TV, IP cameras or set-top boxes sent to every screen as one single stream.",
@@ -247,7 +272,6 @@ export const PROJECTS = [
     picture: "iptv-frame-21s",
     alt: "One TV channel sent as a single stream to a grid of screens on the Waapiti platform",
   }),
-  // -- 5
   {
     slug: "tmm-halloween-spot",
     title: "*TMM* Halloween Spot",
@@ -272,6 +296,7 @@ export const PROJECTS = [
       picture: { src: "/proyectos/tmm-halloween-spot/mockups/frame-3.95s", alt: "The carved jack-o'-lantern grinning in a misty forest" },
     },
   },
+  // -- 6
   {
     slug: "tmm-christmas-spot",
     title: "*TMM* Christmas Spot",
@@ -296,7 +321,6 @@ export const PROJECTS = [
       picture: { src: "/proyectos/tmm-christmas-spot/mockups/frame-19.8s", alt: "TMM's 3D Christmas tree, fully lit, its star shining at the top" },
     },
   },
-  // -- 6
   {
     slug: "fallas-festival-motion-visuals",
     title: "*Fallas* Festival Motion Visuals",
@@ -319,6 +343,7 @@ export const PROJECTS = [
       picture: { src: "/proyectos/fallas-festival-motion-visuals/mockups/frame-21s", alt: "Two figures resting by a falla in flames as a third climbs the steps above" },
     },
   },
+  // -- 7
   {
     slug: "ron-barcelo-summer-spot",
     title: "*Ron Barceló* Summer Spot",
@@ -341,7 +366,6 @@ export const PROJECTS = [
       picture: { src: "/proyectos/ron-barcelo-summer-spot/mockups/frame-5.5s", alt: "A sun-drawn circle framed by jungle leaves, in the spot's flat illustrated style" },
     },
   },
-  // -- 7
   waapiti("interactive-screensaver", "Interactive Screensaver", {
     // DRAFT (description)
     description: "A product video for Waapiti's interactive screensaver: screens that play the company's channel and open any website at a touch.",
