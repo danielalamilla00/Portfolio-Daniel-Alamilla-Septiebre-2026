@@ -153,6 +153,31 @@ export const PROJECTS = [
     },
   },
   {
+    slug: "bearomic-be-breeze",
+    title: "*beAromic* Be Breeze",
+    type: "Product animation",
+    description: "A 3D product film for beAromic's Be Breeze diffuser: an X-ray look at how air and fragrance turn into a dry mist.",
+    // DRAFT (idea): to be checked
+    idea: "Be Breeze is beAromic's professional scent diffuser. The film opens it up in X-ray: pressurised air draws up the fragrance and breaks it into microdroplets, and only the finest leave it as a dry mist, with no heat.",
+    client: "beAromic (by TMM)",
+    role: "Motion Designer",
+    tools: "Blender, After Effects",
+    year: "2026",
+    // (its original is 720p: only that size, played wherever a bigger one would be)
+    video: "/proyectos/bearomic-be-breeze/bearomic-be-breeze",
+    videoSizes: [720],
+    poster: "/proyectos/bearomic-be-breeze/poster.webp",
+    case: {
+      pictureSize: [1280, 720],
+      // DRAFT (statement)
+      statement: "A 3D product film for beAromic: an X-ray look inside Be Breeze, from pressurised air to a dry mist.",
+      tags: ["beAromic", "Product animation", "3D", "X-ray"],
+      // (the original's frame at 32s: its coverage rings; 720p, so its -1920 file is the -1280 one)
+      picture: { src: "/proyectos/bearomic-be-breeze/mockups/frame-32s", alt: "The Be Breeze diffuser on the floor, rings of blue light showing its 2,500 m³ of coverage" },
+    },
+  },
+  // -- 3
+  {
     slug: "hummel-kit-launch-campaign",
     title: "*Hummel* Kit Launch Campaign",
     type: "Brand campaign",
@@ -174,7 +199,6 @@ export const PROJECTS = [
       picture: { src: "/proyectos/hummel-kit-launch-campaign/mockups/frame-6s", alt: "Real Betis's new Hummel shirt, its crest and stripes under a hard light" },
     },
   },
-  // -- 3
   {
     slug: "tmm-3d-brand-reveal",
     title: "*TMM* 3D Brand Reveal",
@@ -195,6 +219,7 @@ export const PROJECTS = [
       picture: { src: "/proyectos/tmm-sensory-sync-content/mockups/spheres-04", alt: "The spheres on the main LED wall of TMM's Sensory Sync showroom, a meeting at the round table in front of it" },
     },
   },
+  // -- 4
   {
     slug: "spotify-daylist-social-campaign",
     title: "*Spotify* Daylist Social Campaign",
@@ -217,7 +242,6 @@ export const PROJECTS = [
       picture: { src: "/proyectos/spotify-daylist-social-campaign/mockups/frame-5.19s", alt: "A phone reading \"electro dance afternoon\", surrounded by decks, headphones and pixel sunglasses" },
     },
   },
-  // -- 4
   {
     slug: "tmm-autumn-3d-visual",
     title: "*TMM* Autumn 3D Visual",
@@ -237,6 +261,7 @@ export const PROJECTS = [
       picture: { src: "/proyectos/tmm-sensory-sync-content/mockups/autumn-02", alt: "The autumn leaves on a window display facing the street" },
     },
   },
+  // -- 5
   {
     slug: "sitges-festival-motion-spot",
     title: "*Sitges* Festival Motion Spot",
@@ -259,7 +284,6 @@ export const PROJECTS = [
       picture: { src: "/proyectos/sitges-festival-motion-spot/mockups/frame-11.74s", alt: "The spot's character, a close-up of his frowning face against red" },
     },
   },
-  // -- 5
   waapiti("iptv-multicast", "IPTV Multicast", {
     // DRAFT (description)
     description: "A product video for Waapiti IPTV Multicast: live TV, IP cameras or set-top boxes sent to every screen as one single stream.",
@@ -272,6 +296,7 @@ export const PROJECTS = [
     picture: "iptv-frame-21s",
     alt: "One TV channel sent as a single stream to a grid of screens on the Waapiti platform",
   }),
+  // -- 6
   {
     slug: "tmm-halloween-spot",
     title: "*TMM* Halloween Spot",
@@ -296,7 +321,6 @@ export const PROJECTS = [
       picture: { src: "/proyectos/tmm-halloween-spot/mockups/frame-3.95s", alt: "The carved jack-o'-lantern grinning in a misty forest" },
     },
   },
-  // -- 6
   {
     slug: "tmm-christmas-spot",
     title: "*TMM* Christmas Spot",
@@ -321,6 +345,7 @@ export const PROJECTS = [
       picture: { src: "/proyectos/tmm-christmas-spot/mockups/frame-19.8s", alt: "TMM's 3D Christmas tree, fully lit, its star shining at the top" },
     },
   },
+  // -- 7
   {
     slug: "fallas-festival-motion-visuals",
     title: "*Fallas* Festival Motion Visuals",
@@ -343,7 +368,6 @@ export const PROJECTS = [
       picture: { src: "/proyectos/fallas-festival-motion-visuals/mockups/frame-21s", alt: "Two figures resting by a falla in flames as a third climbs the steps above" },
     },
   },
-  // -- 7
   {
     slug: "ron-barcelo-summer-spot",
     title: "*Ron Barceló* Summer Spot",
@@ -366,6 +390,7 @@ export const PROJECTS = [
       picture: { src: "/proyectos/ron-barcelo-summer-spot/mockups/frame-5.5s", alt: "A sun-drawn circle framed by jungle leaves, in the spot's flat illustrated style" },
     },
   },
+  // -- 8
   waapiti("interactive-screensaver", "Interactive Screensaver", {
     // DRAFT (description)
     description: "A product video for Waapiti's interactive screensaver: screens that play the company's channel and open any website at a touch.",
