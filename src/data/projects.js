@@ -28,6 +28,10 @@
 //                H.264, CRF 22, faststart, made from its original in
 //                source-videos/); and <video>-hover.mp4, its first 8 s at
 //                720, CRF 26, no sound: what its Works card plays
+//   fileSuffix   (optional) at the end of its video's file names, before
+//                ".mp4" (<video>-<size><fileSuffix>.mp4, the hover's too):
+//                a new version under a new name, never one a browser or the
+//                host had kept of the old
 //   videoSizes   the heights it is in (1080, 720: none bigger than its
 //                original's, none over 1080); the one played is the one the
 //                size it is shown at asks for
@@ -332,17 +336,18 @@ export const PROJECTS = [
     role: "Motion Designer",
     tools: "Cinema 4D, After Effects",
     year: "2026",
-    // (its original's 7.25–25.25s: from the tree to 3s of the greeting, fading to black)
+    // (its original, Navidad TMM.mp4, whole: 28s)
     video: "/proyectos/tmm-christmas-spot/tmm-christmas-spot",
+    fileSuffix: "-v2",
     videoSizes: [1080, 720],
-    poster: "/proyectos/tmm-christmas-spot/poster.webp",
+    poster: "/proyectos/tmm-christmas-spot/poster-v2.webp",
     case: {
       pictureSize: [1920, 1080],
       // DRAFT (statement)
       statement: "A Christmas greeting for TMM: a trail of particles spirals up the tree and lights the star.",
       tags: ["TMM", "Christmas", "3D", "Particles"],
-      // (the original's frame at 19.8s: the whole tree lit, its star shining — a mockup to come)
-      picture: { src: "/proyectos/tmm-christmas-spot/mockups/frame-19.8s", alt: "TMM's 3D Christmas tree, fully lit, its star shining at the top" },
+      // (the original's frame at 17.8s: the whole tree lit, its star shining — a mockup to come)
+      picture: { src: "/proyectos/tmm-christmas-spot/mockups/frame-17.8s", alt: "TMM's 3D Christmas tree, fully lit, its star shining at the top" },
     },
   },
   // -- 7

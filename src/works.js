@@ -175,7 +175,7 @@ function playOnHover(card, media, project) {
       video.preload = "none";
       video.setAttribute("aria-hidden", "true");
       video.addEventListener("playing", () => card.classList.toggle("is-playing", card.matches(":hover")));
-      video.src = encodeURI(`${project.video}-hover.mp4`);
+      video.src = encodeURI(`${project.video}-hover${project.fileSuffix || ""}.mp4`);
       media.appendChild(video);
     }
     video.play().catch(() => {}); // (not allowed to: the poster stays)
