@@ -86,27 +86,28 @@ const TMM = {
 export const PROJECTS = [
   // -- 1
   {
-    slug: "tmm-winter-3d-logo",
-    title: "*TMM* Winter 3D Logo",
-    type: "3D logo reveal",
-    description: "A winter ident for TMM: a single snowflake grows until the logo appears, built from frost crystals.",
+    slug: "tmm-christmas-spot",
+    title: "*TMM* Christmas Spot",
+    type: "Seasonal content",
+    description: "A Christmas greeting for TMM: a 3D tree that lights up as a trail of particles spirals to the star.",
     // DRAFT (idea): to be checked
-    idea: "A winter piece for the screens of Sensory Sync, TMM's showroom in Barcelona. A single snowflake grows in macro until its crystals spread out and freeze into the TMM logo, letter by letter.",
+    idea: "TMM's Christmas greeting for 2026. The camera moves around a 3D tree as a trail of light spirals up its branches to the star; once it shines, the logo appears with the season's wishes: \"Us desitgem Bon Nadal i bones festes!\".",
     client: "TMM (The Multisensory Makers)",
     role: "Motion Designer",
     tools: "Cinema 4D, After Effects",
     year: "2026",
-    // (its original, 1920x1088, cropped to 1920x1080: 4px off its top and its foot)
-    video: "/proyectos/tmm-winter-3d-logo/tmm-winter-3d-logo",
+    // (its original, Navidad TMM.mp4, whole: 28s)
+    video: "/proyectos/tmm-christmas-spot/tmm-christmas-spot",
+    fileSuffix: "-v2",
     videoSizes: [1080, 720],
-    poster: "/proyectos/tmm-winter-3d-logo/poster.webp",
+    poster: "/proyectos/tmm-christmas-spot/poster-v2.webp",
     case: {
       pictureSize: [1920, 1080],
       // DRAFT (statement)
-      statement: "Winter for every sense: a single snowflake grows into the TMM logo, built from frost crystals.",
-      tags: ["TMM", "Sensory Sync", "3D", "Winter"],
-      // (the original's frame at 3s: the snowflake in macro — a Sensory Sync mockup to come)
-      picture: { src: "/proyectos/tmm-winter-3d-logo/mockups/frame-3s", alt: "A single snowflake in macro, its frost crystals branching out" },
+      statement: "A Christmas greeting for TMM: a trail of particles spirals up the tree and lights the star.",
+      tags: ["TMM", "Christmas", "3D", "Particles"],
+      // (the original's frame at 17.8s: the whole tree lit, its star shining — a mockup to come)
+      picture: { src: "/proyectos/tmm-christmas-spot/mockups/frame-17.8s", alt: "TMM's 3D Christmas tree, fully lit, its star shining at the top" },
     },
   },
   {
@@ -326,28 +327,27 @@ export const PROJECTS = [
     },
   },
   {
-    slug: "tmm-christmas-spot",
-    title: "*TMM* Christmas Spot",
-    type: "Seasonal content",
-    description: "A Christmas greeting for TMM: a 3D tree that lights up as a trail of particles spirals to the star.",
+    slug: "tmm-winter-3d-logo",
+    title: "*TMM* Winter 3D Logo",
+    type: "3D logo reveal",
+    description: "A winter ident for TMM: a single snowflake grows until the logo appears, built from frost crystals.",
     // DRAFT (idea): to be checked
-    idea: "TMM's Christmas greeting for 2026. The camera moves around a 3D tree as a trail of light spirals up its branches to the star; once it shines, the logo appears with the season's wishes: \"Us desitgem Bon Nadal i bones festes!\".",
+    idea: "A winter piece for the screens of Sensory Sync, TMM's showroom in Barcelona. A single snowflake grows in macro until its crystals spread out and freeze into the TMM logo, letter by letter.",
     client: "TMM (The Multisensory Makers)",
     role: "Motion Designer",
     tools: "Cinema 4D, After Effects",
     year: "2026",
-    // (its original, Navidad TMM.mp4, whole: 28s)
-    video: "/proyectos/tmm-christmas-spot/tmm-christmas-spot",
-    fileSuffix: "-v2",
+    // (its original, 1920x1088, cropped to 1920x1080: 4px off its top and its foot)
+    video: "/proyectos/tmm-winter-3d-logo/tmm-winter-3d-logo",
     videoSizes: [1080, 720],
-    poster: "/proyectos/tmm-christmas-spot/poster-v2.webp",
+    poster: "/proyectos/tmm-winter-3d-logo/poster.webp",
     case: {
       pictureSize: [1920, 1080],
       // DRAFT (statement)
-      statement: "A Christmas greeting for TMM: a trail of particles spirals up the tree and lights the star.",
-      tags: ["TMM", "Christmas", "3D", "Particles"],
-      // (the original's frame at 17.8s: the whole tree lit, its star shining — a mockup to come)
-      picture: { src: "/proyectos/tmm-christmas-spot/mockups/frame-17.8s", alt: "TMM's 3D Christmas tree, fully lit, its star shining at the top" },
+      statement: "Winter for every sense: a single snowflake grows into the TMM logo, built from frost crystals.",
+      tags: ["TMM", "Sensory Sync", "3D", "Winter"],
+      // (the original's frame at 3s: the snowflake in macro — a Sensory Sync mockup to come)
+      picture: { src: "/proyectos/tmm-winter-3d-logo/mockups/frame-3s", alt: "A single snowflake in macro, its frost crystals branching out" },
     },
   },
   // -- 7
